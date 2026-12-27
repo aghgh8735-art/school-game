@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#87ceeb" />
+    <title>我的高中 · 校园漫步</title>
+    <script type="module" crossorigin src="./assets/index-CFJmR3M-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D5BwwPPg.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+
+    <!-- 左上角标题 -->
+    <div id="title">我的高中 · 校园漫步<small>演示场景：先随便逛逛！</small></div>
+    <div id="collect-counter">📚 寻宝：0/5</div>
+
+    <!-- 上课铃提示 -->
+    <div id="bell-toast" class="hidden">🔔 上课铃响了！</div>
+
+    <!-- 右上角小地图 -->
+    <div id="minimap-wrap">
+      <canvas id="minimap" width="200" height="200"></canvas>
+    </div>
+
+    <!-- 底部操作提示 -->
+    <div id="hint-desktop" class="hint">WASD / 方向键 移动 · Shift 跑步 · 鼠标拖动 旋转视角 · 滚轮 缩放</div>
+    <div id="hint-mobile" class="hint hidden">左侧摇杆 移动 · 右侧滑动 旋转视角 · 双指 缩放</div>
+
+    <!-- 打招呼提示 / 对话字幕 -->
+    <div id="talk-hint" class="hint hidden">按 E 和同学打招呼</div>
+    <div id="subtitle" class="hidden"></div>
+    <div id="enter-hint" class="hint hidden">按 E 进入教学楼</div>
+
+    <!-- 手机虚拟摇杆（只在触屏设备上启用） -->
+    <div id="joystick-zone">
+      <div id="joystick-base" class="hidden">
+        <div id="joystick-knob"></div>
+      </div>
+    </div>
+
+    <!-- 手机跑步按钮 -->
+    <button id="run-toggle" class="hidden">🏃 跑步：关</button>
+    <!-- 手机打招呼按钮 -->
+    <button id="talk-btn" class="hidden">👋 打招呼</button>
+    <!-- 手机进入教学楼按钮 -->
+    <button id="enter-btn" class="hidden">🚪 进入</button>
+    <!-- 静音开关 -->
+    <button id="mute-btn">🔊 声音：开</button>
+
+    <!-- 进出教学楼时的淡入淡出 -->
+    <div id="fade"></div>
+
+    <!-- 加载画面 -->
+    <div id="loading">正在进入校园…</div>
+
+
+    <!-- 移除 Netlify 免费版注入的徽标浮层（官方开关被锁时的临时手段） -->
+    <script>
+      ;(function () {
+        var clean = function () {
+          document.querySelectorAll("iframe").forEach(function (f) {
+            if (!f.src) f.remove()
+          })
+          document.querySelectorAll('.nl-wrap, .nl-card, [id^="nl-"]').forEach(function (e) {
+            e.remove()
+          })
+        }
+        new MutationObserver(clean).observe(document.body, { childList: true, subtree: true })
+        document.addEventListener("DOMContentLoaded", clean)
+        clean()
+      })()
+    </script>
+  </body>
+</html>
